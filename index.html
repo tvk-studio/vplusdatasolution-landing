@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TenderAlert MY — Tender Baru Terus ke WhatsApp Anda</title>
+<meta name="description" content="Kami pantau ePerolehan, MyTender, JKR dan lebih 10 portal tender Malaysia setiap hari. Bila ada tender yang sesuai, kami hantar terus ke WhatsApp anda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  /* ── Reset & Base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green:       #0D7A55;
+    --green-light: #E1F5EE;
+    --green-mid:   #1AAF78;
+    --green-dark:  #074D35;
+    --navy:        #0B2540;
+    --navy-mid:    #163A5C;
+    --cream:       #F7F5F0;
+    --cream-dark:  #EDE9E0;
+    --sand:        #C9C3B5;
+    --text:        #1A1A18;
+    --text-mid:    #4A4A45;
+    --text-light:  #7A7A72;
+    --border:      #DDD9D0;
+    --white:       #FFFFFF;
+    --amber:       #E8920A;
+    --amber-light: #FDF3E3;
+    --red-light:   #FEF2F2;
+    --red:         #DC2626;
+    --font:        'Sora', sans-serif;
+    --mono:        'DM Mono', monospace;
+    --radius:      10px;
+    --radius-lg:   16px;
+    --shadow:      0 1px 3px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.04);
+    --shadow-md:   0 4px 24px rgba(0,0,0,.10), 0 1px 4px rgba(0,0,0,.06);
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    color: var(--text);
+    background: var(--cream);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Utility ── */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    letter-spacing: .06em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 20px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(247,245,240,.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+  }
+  .nav-inner {
+    max-width: 960px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-size: 17px; font-weight: 700; color: var(--navy);
+    letter-spacing: -.02em; text-decoration: none;
+  }
+  .nav-logo span { color: var(--green); }
+  .nav-links { display: flex; align-items: center; gap: 8px; }
+  .nav-link {
+    font-size: 13px; color: var(--text-mid); text-decoration: none;
+    padding: 6px 12px; border-radius: 6px;
+    transition: background .15s, color .15s;
+  }
+  .nav-link:hover { background: var(--cream-dark); color: var(--text); }
+  .btn-nav {
+    font-size: 13px; font-weight: 600; font-family: var(--font);
+    padding: 8px 18px; border-radius: 8px;
+    background: var(--green); color: var(--white); border: none;
+    cursor: pointer; transition: background .15s, transform .1s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-nav:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 80px 24px 72px;
+    text-align: center;
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-mid) 60%, #1A4A6E 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(26,175,120,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  /* grid texture */
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+    color: var(--green-mid); background: rgba(26,175,120,.12);
+    border: 1px solid rgba(26,175,120,.25);
+    padding: 5px 14px; border-radius: 20px; margin-bottom: 24px;
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--green-mid);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .5; transform: scale(1.4); }
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 700; letter-spacing: -.03em;
+    color: var(--white); line-height: 1.15;
+    max-width: 680px; margin: 0 auto 16px;
+  }
+  .hero h1 em { color: var(--green-mid); font-style: normal; }
+  .hero-sub {
+    font-size: 16px; color: rgba(255,255,255,.65);
+    max-width: 520px; margin: 0 auto 36px; line-height: 1.65;
+    font-weight: 300;
+  }
+  .hero-form-wrap {
+    max-width: 480px; margin: 0 auto;
+  }
+  .hero-form {
+    display: flex; gap: 8px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: var(--radius-lg);
+    padding: 6px;
+  }
+  .hero-form input {
+    flex: 1; background: transparent; border: none; outline: none;
+    font-size: 14px; font-family: var(--font);
+    color: var(--white); padding: 8px 10px;
+  }
+  .hero-form input::placeholder { color: rgba(255,255,255,.4); }
+  .hero-form button {
+    font-family: var(--font); font-size: 13px; font-weight: 600;
+    padding: 10px 20px; border-radius: 10px;
+    background: var(--green); color: var(--white); border: none;
+    cursor: pointer; white-space: nowrap;
+    transition: background .15s, transform .1s;
+  }
+  .hero-form button:hover { background: var(--green-dark); transform: translateY(-1px); }
+  .hero-note {
+    font-size: 12px; color: rgba(255,255,255,.4);
+    margin-top: 12px; display: flex; align-items: center;
+    justify-content: center; gap: 16px; flex-wrap: wrap;
+  }
+  .hero-note span { display: flex; align-items: center; gap: 4px; }
+  .hero-note span::before { content: '✓'; color: var(--green-mid); }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 40px;
+    margin-top: 52px; padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    flex-wrap: wrap;
+  }
+  .hero-stat-val {
+    font-size: 28px; font-weight: 700; color: var(--white);
+    letter-spacing: -.02em;
+  }
+  .hero-stat-val span { color: var(--green-mid); }
+  .hero-stat-label { font-size: 12px; color: rgba(255,255,255,.45); margin-top: 2px; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 72px 24px; }
+  .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--green);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-size: clamp(22px, 3.5vw, 32px);
+    font-weight: 700; letter-spacing: -.02em;
+    color: var(--navy); margin-bottom: 12px;
+  }
+  .section-sub {
+    font-size: 15px; color: var(--text-mid);
+    max-width: 520px; line-height: 1.65;
+  }
+
+  /* ── HOW IT WORKS ── */
+  #cara-kerja { background: var(--white); }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px; margin-top: 48px;
+  }
+  .step-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    position: relative;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .step-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .step-num {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--navy); color: var(--white);
+    font-size: 14px; font-weight: 700; font-family: var(--mono);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+  }
+  .step-title { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+  .step-body { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+  .step-connector {
+    display: none;
+  }
+
+  /* ── SAMPLE ALERTS ── */
+  #contoh { background: var(--cream); }
+  .wa-mockup {
+    max-width: 440px;
+    background: #ECE5DD;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    margin: 0 auto;
+  }
+  .wa-topbar {
+    background: #075E54;
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .wa-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--green-mid);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: white; flex-shrink: 0;
+  }
+  .wa-topbar-info { flex: 1; }
+  .wa-name { font-size: 14px; font-weight: 600; color: white; }
+  .wa-status { font-size: 11px; color: rgba(255,255,255,.7); }
+  .wa-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .wa-bubble {
+    background: white;
+    border-radius: 0 12px 12px 12px;
+    padding: 12px 14px;
+    max-width: 90%;
+    box-shadow: 0 1px 2px rgba(0,0,0,.1);
+    font-size: 13px; line-height: 1.55; color: #1A1A18;
+    position: relative;
+  }
+  .wa-bubble::before {
+    content: '';
+    position: absolute; top: 0; left: -8px;
+    border: 8px solid transparent;
+    border-top: 8px solid white;
+    border-right: 8px solid white;
+  }
+  .wa-tag-row { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
+  .wa-chip {
+    font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 20px;
+  }
+  .chip-new { background: #E1F5EE; color: #074D35; }
+  .chip-gov { background: #EBF4FF; color: #0B2540; }
+  .chip-civil { background: #FDF3E3; color: #7A3D06; }
+  .wa-title { font-size: 13px; font-weight: 600; color: #0B2540; margin-bottom: 8px; line-height: 1.35; }
+  .wa-meta { font-size: 12px; color: #4A4A45; line-height: 1.8; }
+  .wa-meta strong { color: #DC2626; }
+  .wa-cta {
+    margin-top: 10px; padding-top: 10px;
+    border-top: 1px solid #F0EDE8;
+    font-size: 12px; color: #075E54; font-weight: 500;
+  }
+  .wa-reply {
+    margin-top: 8px; padding-top: 8px;
+    border-top: 1px solid #F0EDE8;
+    font-size: 11px; color: #7A7A72;
+  }
+  .wa-time { font-size: 10px; color: #7A7A72; text-align: right; margin-top: 6px; }
+  .wa-second-bubble {
+    background: #DCF8C6;
+    border-radius: 12px 0 12px 12px;
+    padding: 10px 14px; margin-left: auto;
+    font-size: 12px; color: #1A1A18;
+    box-shadow: 0 1px 2px rgba(0,0,0,.1);
+    position: relative;
+  }
+  .wa-second-bubble::before {
+    content: '';
+    position: absolute; top: 0; right: -8px;
+    border: 8px solid transparent;
+    border-top: 8px solid #DCF8C6;
+    border-left: 8px solid #DCF8C6;
+  }
+
+  .contoh-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+    margin-top: 48px;
+  }
+  @media (max-width: 640px) {
+    .contoh-grid { grid-template-columns: 1fr; }
+  }
+  .tender-list { display: flex; flex-direction: column; gap: 10px; }
+  .tender-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 14px 16px;
+    display: flex; gap: 12px; align-items: flex-start;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .tender-card:hover { border-color: var(--green); box-shadow: 0 0 0 3px rgba(13,122,85,.06); }
+  .source-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    margin-top: 5px; flex-shrink: 0;
+  }
+  .dot-gov { background: #0B2540; }
+  .dot-glc { background: #E8920A; }
+  .tender-card-name { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 4px; line-height: 1.35; }
+  .tender-card-meta { font-size: 11px; color: var(--text-light); }
+  .deadline-pill {
+    font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 20px;
+    white-space: nowrap; margin-left: auto; flex-shrink: 0;
+    font-family: var(--mono);
+  }
+  .pill-urgent { background: var(--red-light); color: var(--red); }
+  .pill-soon { background: var(--amber-light); color: var(--amber); }
+  .pill-ok { background: var(--green-light); color: var(--green-dark); }
+
+  /* ── PORTALS ── */
+  #portal { background: var(--navy); }
+  #portal .section-title { color: var(--white); }
+  #portal .section-label { color: var(--green-mid); }
+  #portal .section-sub { color: rgba(255,255,255,.5); }
+  .portal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px; margin-top: 40px;
+  }
+  .portal-chip {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: var(--radius);
+    padding: 14px 12px; text-align: center;
+    font-size: 12px; font-weight: 500; color: rgba(255,255,255,.7);
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .portal-chip:hover {
+    background: rgba(26,175,120,.12);
+    border-color: rgba(26,175,120,.3);
+    color: var(--white);
+  }
+  .portal-chip .portal-type {
+    font-size: 10px; color: rgba(255,255,255,.35);
+    margin-top: 3px; font-family: var(--mono);
+  }
+
+  /* ── PRICING ── */
+  #harga { background: var(--white); }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px; margin-top: 48px;
+    align-items: start;
+  }
+  .pricing-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    position: relative;
+    background: var(--cream);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .pricing-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .pricing-card.featured {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: white;
+  }
+  .popular-badge {
+    font-size: 10px; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase;
+    background: var(--green-mid); color: white;
+    padding: 3px 10px; border-radius: 20px;
+    display: inline-block; margin-bottom: 12px;
+  }
+  .plan-name { font-size: 13px; font-weight: 600; color: var(--text-mid); margin-bottom: 4px; }
+  .pricing-card.featured .plan-name { color: rgba(255,255,255,.6); }
+  .plan-price {
+    font-size: 36px; font-weight: 700; letter-spacing: -.03em;
+    color: var(--navy); margin-bottom: 0; line-height: 1;
+  }
+  .pricing-card.featured .plan-price { color: var(--white); }
+  .plan-period { font-size: 13px; color: var(--text-light); margin-bottom: 20px; }
+  .pricing-card.featured .plan-period { color: rgba(255,255,255,.45); }
+  .plan-divider { border: none; border-top: 1px solid var(--border); margin: 0 0 18px; }
+  .pricing-card.featured .plan-divider { border-color: rgba(255,255,255,.12); }
+  .plan-features { list-style: none; margin-bottom: 24px; display: flex; flex-direction: column; gap: 8px; }
+  .plan-features li {
+    font-size: 13px; color: var(--text-mid);
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .pricing-card.featured .plan-features li { color: rgba(255,255,255,.75); }
+  .feat-check { color: var(--green); font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+  .pricing-card.featured .feat-check { color: var(--green-mid); }
+  .feat-cross { color: var(--sand); font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+  .plan-btn {
+    width: 100%; padding: 12px; border-radius: var(--radius);
+    font-family: var(--font); font-size: 14px; font-weight: 600;
+    cursor: pointer; border: 1.5px solid var(--navy);
+    background: transparent; color: var(--navy);
+    transition: background .15s, color .15s, transform .1s;
+  }
+  .plan-btn:hover { background: var(--navy); color: white; transform: translateY(-1px); }
+  .plan-btn.primary {
+    background: var(--green); border-color: var(--green); color: white;
+  }
+  .plan-btn.primary:hover { background: var(--green-dark); border-color: var(--green-dark); }
+
+  /* ── SIGN UP SECTION ── */
+  #daftar {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--navy) 100%);
+    padding: 80px 24px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  #daftar::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle 500px at 50% 50%, rgba(26,175,120,.15), transparent);
+    pointer-events: none;
+  }
+  #daftar .section-title { color: var(--white); }
+  #daftar .section-sub { color: rgba(255,255,255,.55); margin: 0 auto 40px; }
+  .signup-form-wrap { max-width: 500px; margin: 0 auto; position: relative; z-index: 1; }
+  .signup-form {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form-field { display: flex; flex-direction: column; gap: 5px; }
+  .form-field label { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.5); letter-spacing: .05em; text-transform: uppercase; }
+  .form-field input, .form-field select {
+    font-family: var(--font); font-size: 13px;
+    padding: 10px 12px; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,.15);
+    background: rgba(255,255,255,.08);
+    color: var(--white); outline: none;
+    transition: border-color .15s;
+  }
+  .form-field input::placeholder { color: rgba(255,255,255,.3); }
+  .form-field input:focus, .form-field select:focus { border-color: var(--green-mid); }
+  .form-field select option { background: var(--navy); color: var(--white); }
+  .form-field.full { grid-column: 1 / -1; }
+  .submit-btn {
+    font-family: var(--font); font-size: 15px; font-weight: 700;
+    padding: 14px; border-radius: 10px;
+    background: var(--green); color: white; border: none;
+    cursor: pointer; transition: background .15s, transform .1s;
+    margin-top: 4px;
+  }
+  .submit-btn:hover { background: var(--green-dark); transform: translateY(-1px); }
+  .submit-btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+  .form-note {
+    font-size: 11px; color: rgba(255,255,255,.35);
+    text-align: center; margin-top: 4px;
+  }
+  .form-success {
+    display: none;
+    background: rgba(26,175,120,.15); border: 1px solid rgba(26,175,120,.3);
+    border-radius: var(--radius-lg); padding: 28px;
+    text-align: center;
+  }
+  .form-success h3 { font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .form-success p { font-size: 13px; color: rgba(255,255,255,.6); line-height: 1.6; }
+  .form-error {
+    font-size: 12px; color: #FC8181;
+    background: rgba(220,38,38,.1); border: 1px solid rgba(220,38,38,.2);
+    border-radius: 6px; padding: 8px 12px; display: none;
+  }
+
+  /* ── TESTIMONIAL / TRUST ── */
+  #kepercayaan { background: var(--cream); }
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px; margin-top: 40px;
+  }
+  .trust-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 20px;
+  }
+  .trust-quote {
+    font-size: 13px; color: var(--text-mid); line-height: 1.65;
+    margin-bottom: 14px; font-style: italic;
+  }
+  .trust-name { font-size: 12px; font-weight: 600; color: var(--navy); }
+  .trust-role { font-size: 11px; color: var(--text-light); }
+  .trust-stars { color: #F59E0B; font-size: 13px; margin-bottom: 10px; }
+
+  /* ── FAQ ── */
+  #faq { background: var(--white); }
+  .faq-list { max-width: 640px; margin: 40px auto 0; }
+  .faq-item {
+    border-bottom: 1px solid var(--border); padding: 16px 0;
+  }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-q {
+    font-size: 14px; font-weight: 600; color: var(--navy);
+    cursor: pointer; display: flex; justify-content: space-between;
+    align-items: flex-start; gap: 12px; user-select: none;
+  }
+  .faq-icon { font-size: 18px; color: var(--green); flex-shrink: 0; transition: transform .2s; }
+  .faq-a {
+    font-size: 13px; color: var(--text-mid); line-height: 1.65;
+    margin-top: 10px; display: none;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  .faq-item.open .faq-a { display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-size: 18px; font-weight: 700; color: var(--white);
+    letter-spacing: -.02em; margin-bottom: 8px;
+  }
+  .footer-logo span { color: var(--green-mid); }
+  .footer-sub { font-size: 12px; color: rgba(255,255,255,.35); margin-bottom: 20px; }
+  .footer-links {
+    display: flex; justify-content: center; gap: 20px;
+    font-size: 12px; flex-wrap: wrap; margin-bottom: 20px;
+  }
+  .footer-links a { color: rgba(255,255,255,.4); text-decoration: none; }
+  .footer-links a:hover { color: rgba(255,255,255,.7); }
+  .footer-copy { font-size: 11px; color: rgba(255,255,255,.2); }
+
+  /* ── Animations ── */
+  .fade-up {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 640px) {
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+    nav .nav-link { display: none; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Tender<span>Alert</span>.my</a>
+    <div class="nav-links">
+      <a href="#cara-kerja" class="nav-link">Cara kerja</a>
+      <a href="#harga" class="nav-link">Harga</a>
+      <a href="#faq" class="nav-link">FAQ</a>
+      <a href="#daftar" class="btn-nav">Cuba percuma</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Kini aktif di Malaysia</div>
+    <h1>Tender baru terus ke <em>WhatsApp</em> anda — setiap hari</h1>
+    <p class="hero-sub">
+      Kami pantau ePerolehan, MyTender, JKR dan lebih 10 portal setiap 3 jam.
+      Bila ada tender yang sesuai dengan profil anda, kami hantar terus — sebelum orang lain tahu.
+    </p>
+    <div class="hero-form-wrap">
+      <div class="hero-form">
+        <input type="text" id="hero-wa" placeholder="No. WhatsApp anda (+6012-xxx xxxx)" autocomplete="off">
+        <button onclick="heroSignup()">Cuba percuma →</button>
+      </div>
+      <div class="hero-note">
+        <span>14 hari percuma</span>
+        <span>Tiada kad kredit</span>
+        <span>Batalkan bila-bila</span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-val">10<span>+</span></div>
+        <div class="hero-stat-label">Portal dipantau</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">3<span>j</span></div>
+        <div class="hero-stat-label">Semakan sekali</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">15<span>min</span></div>
+        <div class="hero-stat-label">Masa alert (Pro)</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">RM<span>0</span></div>
+        <div class="hero-stat-label">Untuk mula</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section id="cara-kerja">
+  <div class="container">
+    <p class="section-label">Cara ia berfungsi</p>
+    <h2 class="section-title">Tiga langkah mudah</h2>
+    <p class="section-sub">Daftar dalam masa 2 minit. Kami uruskan semua yang lain.</p>
+    <div class="steps-grid">
+      <div class="step-card fade-up">
+        <div class="step-num">01</div>
+        <h3 class="step-title">Tetapkan profil anda</h3>
+        <p class="step-body">Pilih jenis kerja (sivil, M&E, struktur), negeri, dan julat nilai kontrak. Sistem kami akan tapis tender mengikut profil anda sahaja.</p>
+      </div>
+      <div class="step-card fade-up" style="transition-delay:.1s">
+        <div class="step-num">02</div>
+        <h3 class="step-title">Kami pantau setiap hari</h3>
+        <p class="step-body">Scraper kami semak semua portal tender Malaysia setiap 3 jam — termasuk ePerolehan, MyTender, JKR, Petronas, TNB dan banyak lagi.</p>
+      </div>
+      <div class="step-card fade-up" style="transition-delay:.2s">
+        <div class="step-num">03</div>
+        <h3 class="step-title">Terima alert di WhatsApp</h3>
+        <p class="step-body">Tender baru yang sepadan dengan profil anda dihantar terus ke WhatsApp — dengan tajuk, penganjur, nilai, negeri dan tarikh tutup.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SAMPLE ALERTS ── -->
+<section id="contoh">
+  <div class="container">
+    <p class="section-label">Contoh alert sebenar</p>
+    <h2 class="section-title">Inilah yang akan anda terima</h2>
+    <p class="section-sub">Alert dihantar dalam format yang jelas — semua maklumat penting dalam satu mesej.</p>
+    <div class="contoh-grid">
+      <div class="tender-list fade-up">
+        <div class="tender-card">
+          <div class="source-dot dot-gov"></div>
+          <div style="flex:1;min-width:0">
+            <div class="tender-card-name">Cadangan pembinaan jalan FT050 Fasa 2, Selangor</div>
+            <div class="tender-card-meta">JKR Selangor · RM 4.2M–8.5M · Kerja sivil</div>
+          </div>
+          <span class="deadline-pill pill-soon">21 hari</span>
+        </div>
+        <div class="tender-card">
+          <div class="source-dot dot-gov"></div>
+          <div style="flex:1;min-width:0">
+            <div class="tender-card-name">Naik taraf sistem saliran Petaling Jaya</div>
+            <div class="tender-card-meta">DBKL · RM 1.8M–3.2M · Saliran</div>
+          </div>
+          <span class="deadline-pill pill-ok">28 hari</span>
+        </div>
+        <div class="tender-card">
+          <div class="source-dot dot-glc"></div>
+          <div style="flex:1;min-width:0">
+            <div class="tender-card-name">Civil & structural works — Refinery expansion Johor</div>
+            <div class="tender-card-meta">Petronas · RM 12M–20M · Struktur</div>
+          </div>
+          <span class="deadline-pill pill-ok">35 hari</span>
+        </div>
+        <div class="tender-card">
+          <div class="source-dot dot-gov"></div>
+          <div style="flex:1;min-width:0">
+            <div class="tender-card-name">Kerja-kerja tanah dan pembetungan Seksyen 7, Shah Alam</div>
+            <div class="tender-card-meta">MBSA · RM 900K · Kerja tanah</div>
+          </div>
+          <span class="deadline-pill pill-urgent">5 hari</span>
+        </div>
+      </div>
+
+      <div class="wa-mockup fade-up" style="transition-delay:.15s">
+        <div class="wa-topbar">
+          <div class="wa-avatar">TA</div>
+          <div class="wa-topbar-info">
+            <div class="wa-name">TenderAlert MY</div>
+            <div class="wa-status">Akaun perniagaan rasmi</div>
+          </div>
+        </div>
+        <div class="wa-body">
+          <div class="wa-bubble">
+            <div class="wa-tag-row">
+              <span class="wa-chip chip-new">🔔 Tender Baru</span>
+              <span class="wa-chip chip-gov">Kerajaan</span>
+              <span class="wa-chip chip-civil">Kerja Sivil</span>
+            </div>
+            <div class="wa-title">Cadangan Pembinaan Jalan Persekutuan FT050 — Fasa 2</div>
+            <div class="wa-meta">
+              🏛 Penganjur: JKR Selangor<br>
+              💰 Nilai: RM 4.2 juta – RM 8.5 juta<br>
+              📍 Negeri: Selangor<br>
+              📅 Tutup: <strong>12 Mei 2026 (21 hari)</strong>
+            </div>
+            <div class="wa-cta">🔗 Lihat tender penuh → tenderalert.my/t/JKR-SEL-0412</div>
+            <div class="wa-reply">Balas *SAVE* untuk simpan · *SKIP* untuk abaikan</div>
+            <div class="wa-time">10:47 PG ✓✓</div>
+          </div>
+          <div class="wa-second-bubble">SAVE 👍</div>
+          <div class="wa-bubble" style="margin-top:2px">
+            ✅ Tersimpan! Anda akan terima peringatan 7 hari, 3 hari dan 1 hari sebelum tutup.
+            <div class="wa-time">10:48 PG ✓✓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PORTALS ── -->
+<section id="portal">
+  <div class="container">
+    <p class="section-label">Sumber data</p>
+    <h2 class="section-title">Portal yang kami pantau</h2>
+    <p class="section-sub">Lebih 10 portal kerajaan, GLC dan swasta — semuanya dalam satu langganan.</p>
+    <div class="portal-grid">
+      <div class="portal-chip">ePerolehan<div class="portal-type">Kerajaan</div></div>
+      <div class="portal-chip">MyTender<div class="portal-type">Kerajaan</div></div>
+      <div class="portal-chip">CIDB<div class="portal-type">Kerajaan</div></div>
+      <div class="portal-chip">JKR / PWD<div class="portal-type">Agensi</div></div>
+      <div class="portal-chip">EPU Negeri<div class="portal-type">Agensi</div></div>
+      <div class="portal-chip">Petronas<div class="portal-type">GLC</div></div>
+      <div class="portal-chip">TNB<div class="portal-type">GLC</div></div>
+      <div class="portal-chip">Telekom<div class="portal-type">GLC</div></div>
+      <div class="portal-chip">Sime Darby<div class="portal-type">MNC</div></div>
+      <div class="portal-chip">IJM / Gamuda<div class="portal-type">Swasta</div></div>
+      <div class="portal-chip">YTL / Sunway<div class="portal-type">Swasta</div></div>
+      <div class="portal-chip">Dan lebih lagi<div class="portal-type">Sentiasa dikemas kini</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section id="harga">
+  <div class="container">
+    <p class="section-label">Harga langganan</p>
+    <h2 class="section-title">Pilih pelan anda</h2>
+    <p class="section-sub">Mulakan percuma. Naik taraf bila anda sedia. Batalkan bila-bila masa.</p>
+    <div class="pricing-grid">
+      <div class="pricing-card fade-up">
+        <p class="plan-name">Starter</p>
+        <p class="plan-price">RM 0</p>
+        <p class="plan-period">percuma selamanya</p>
+        <hr class="plan-divider">
+        <ul class="plan-features">
+          <li><span class="feat-check">✓</span>10 alert tender / bulan</li>
+          <li><span class="feat-check">✓</span>Tapis mengikut negeri & jenis kerja</li>
+          <li><span class="feat-check">✓</span>Notifikasi emel sahaja</li>
+          <li><span class="feat-check">✓</span>Portal kerajaan sahaja</li>
+          <li><span class="feat-check">✓</span>Simpan 5 tender</li>
+          <li><span class="feat-cross">✗</span>Alert WhatsApp</li>
+          <li><span class="feat-cross">✗</span>Portal GLC & MNC</li>
+        </ul>
+        <button class="plan-btn" onclick="scrollToSignup()">Daftar percuma</button>
+      </div>
+      <div class="pricing-card featured fade-up" style="transition-delay:.1s">
+        <div class="popular-badge">Paling popular</div>
+        <p class="plan-name">Professional</p>
+        <p class="plan-price">RM 149</p>
+        <p class="plan-period">/ bulan · 14 hari percuma</p>
+        <hr class="plan-divider">
+        <ul class="plan-features">
+          <li><span class="feat-check">✓</span>Alert tender tanpa had</li>
+          <li><span class="feat-check">✓</span>WhatsApp + Emel</li>
+          <li><span class="feat-check">✓</span>Semua portal (Kerajaan, GLC, MNC)</li>
+          <li><span class="feat-check">✓</span>Alert segera (dalam 15 minit)</li>
+          <li><span class="feat-check">✓</span>Peringatan tarikh tutup</li>
+          <li><span class="feat-check">✓</span>Skor padanan AI</li>
+          <li><span class="feat-check">✓</span>Tender simpan tanpa had</li>
+        </ul>
+        <button class="plan-btn primary" onclick="scrollToSignup()">Cuba 14 hari percuma →</button>
+      </div>
+      <div class="pricing-card fade-up" style="transition-delay:.2s">
+        <p class="plan-name">Team</p>
+        <p class="plan-price">RM 399</p>
+        <p class="plan-period">/ bulan · untuk pasukan</p>
+        <hr class="plan-divider">
+        <ul class="plan-features">
+          <li><span class="feat-check">✓</span>Semua dalam Professional</li>
+          <li><span class="feat-check">✓</span>Ruang kerja pasukan (10 ahli)</li>
+          <li><span class="feat-check">✓</span>Penjejak menang/kalah</li>
+          <li><span class="feat-check">✓</span>Laporan pasaran bulanan</li>
+          <li><span class="feat-check">✓</span>Alat RFQ pembekal</li>
+          <li><span class="feat-check">✓</span>Direktori pembekal</li>
+          <li><span class="feat-check">✓</span>Sokongan keutamaan</li>
+        </ul>
+        <button class="plan-btn" onclick="scrollToSignup()">Hubungi kami</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SIGN UP ── -->
+<section id="daftar">
+  <div class="container" style="max-width:600px">
+    <p class="section-label" style="color:var(--green-mid)">Daftar sekarang</p>
+    <h2 class="section-title">Mulakan percuma — siap dalam 2 minit</h2>
+    <p class="section-sub">14 hari percuma. Tiada kad kredit diperlukan. Batalkan bila-bila masa.</p>
+    <div class="signup-form-wrap">
+      <div class="signup-form" id="signup-form">
+        <div class="form-row">
+          <div class="form-field">
+            <label>Nama penuh</label>
+            <input type="text" id="f-name" placeholder="Ahmad Rizal" autocomplete="name">
+          </div>
+          <div class="form-field">
+            <label>Nama syarikat</label>
+            <input type="text" id="f-company" placeholder="ABC Builder Sdn Bhd">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>No. WhatsApp</label>
+            <input type="tel" id="f-wa" placeholder="+6012-345 6789" autocomplete="tel">
+          </div>
+          <div class="form-field">
+            <label>Emel</label>
+            <input type="email" id="f-email" placeholder="ahmad@syarikat.com" autocomplete="email">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label>Negeri operasi</label>
+            <select id="f-state">
+              <option value="">-- Pilih negeri --</option>
+              <option>Selangor</option>
+              <option>W.P. Kuala Lumpur</option>
+              <option>Johor</option>
+              <option>Perak</option>
+              <option>Pulau Pinang</option>
+              <option>Pahang</option>
+              <option>Negeri Sembilan</option>
+              <option>Melaka</option>
+              <option>Kedah</option>
+              <option>Kelantan</option>
+              <option>Terengganu</option>
+              <option>Perlis</option>
+              <option>Sabah</option>
+              <option>Sarawak</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Jenis kerja utama</label>
+            <select id="f-trade">
+              <option value="">-- Pilih jenis --</option>
+              <option>Kerja sivil</option>
+              <option>Pembinaan jalan</option>
+              <option>Kerja tanah</option>
+              <option>Saliran</option>
+              <option>Bangunan</option>
+              <option>Keluli struktur</option>
+              <option>M&E</option>
+              <option>Landskap</option>
+              <option>Cerucuk (Piling)</option>
+              <option>Lain-lain</option>
+            </select>
+          </div>
+        </div>
+        <div id="form-error" class="form-error"></div>
+        <button class="submit-btn" id="submit-btn" onclick="submitSignup()">
+          Daftar percuma — mula sekarang →
+        </button>
+        <p class="form-note">Dengan mendaftar, anda bersetuju dengan Terma Perkhidmatan dan Dasar Privasi kami.</p>
+      </div>
+      <div class="form-success" id="form-success">
+        <div style="font-size:40px;margin-bottom:12px">🎉</div>
+        <h3>Terima kasih, anda telah didaftarkan!</h3>
+        <p>Kami akan hubungi anda melalui WhatsApp dalam masa 24 jam untuk tetapkan profil alert anda. Sementara itu, semak emel anda untuk maklumat lanjut.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section id="faq">
+  <div class="container">
+    <p class="section-label">Soalan lazim</p>
+    <h2 class="section-title">Ada soalan?</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Bagaimana sistem ini tahu tender mana yang sesuai untuk saya?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Anda akan tetapkan profil anda semasa daftar — termasuk jenis kerja, negeri operasi, dan julat nilai kontrak. Sistem kami akan tapis semua tender mengikut profil ini dan hanya hantar yang benar-benar sepadan.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Berapa kerap alert dihantar?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Pelan Professional: alert dihantar dalam masa 15 minit selepas tender baru diterbitkan. Pelan Starter: dikelompokkan dan dihantar sekali sehari. Anda boleh tukar kekerapan ini dalam tetapan profil.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Bolehkah saya batalkan langganan bila-bila masa?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Ya, anda boleh batalkan langganan bila-bila masa tanpa sebarang caj tambahan. Tiada kontrak jangka panjang. Jika anda batalkan semasa tempoh percubaan, anda tidak akan dicaj langsung.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Apakah kaedah pembayaran yang diterima?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Kami terima FPX (semua bank Malaysia), kad kredit/debit Visa/Mastercard, dan pindahan bank. Bayaran diproses secara selamat melalui Billplz dan Stripe.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Adakah data tender anda tepat dan terkini?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Sistem kami menyemak semua portal setiap 3 jam. Kami mengambil data terus dari portal rasmi tanpa pertengahan. Jika ada tender yang terlepas, kami ingin tahu — hubungi kami dan kami akan selidiki.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          Bolehkah pembekal (bukan kontraktor) menggunakan TenderAlert?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Ya! Kami juga mempunyai portal pembekal — anda boleh terima peluang bekalan daripada kontraktor yang menang tender. Daftar sebagai pembekal dan kami akan padankan anda dengan kontraktor yang memerlukan bahan/peralatan anda.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">Tender<span>Alert</span>.my</div>
+  <div class="footer-sub">Pantau tender Malaysia. Jangan terlepas peluang.</div>
+  <div class="footer-links">
+    <a href="#">Terma Perkhidmatan</a>
+    <a href="#">Dasar Privasi</a>
+    <a href="#">Hubungi Kami</a>
+    <a href="https://wa.me/601XXXXXXXXX">WhatsApp Sokongan</a>
+  </div>
+  <div class="footer-copy">© 2026 TenderAlert MY Sdn Bhd · SSM No: XXXXXXX-X · Semua hak terpelihara</div>
+</footer>
+
+<script>
+/* ── Supabase config — replace with your real keys ── */
+const SUPABASE_URL = 'https://YOUR_PROJECT.supabase.co';
+const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+
+/* ── Hero quick signup ── */
+function heroSignup() {
+  const wa = document.getElementById('hero-wa').value.trim();
+  if (!wa) { alert('Sila masukkan nombor WhatsApp anda.'); return; }
+  document.getElementById('f-wa').value = wa;
+  scrollToSignup();
+}
+
+function scrollToSignup() {
+  document.getElementById('daftar').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => document.getElementById('f-name').focus(), 600);
+}
+
+/* ── Form submission → Supabase ── */
+async function submitSignup() {
+  const btn = document.getElementById('submit-btn');
+  const errEl = document.getElementById('form-error');
+  errEl.style.display = 'none';
+
+  const name    = document.getElementById('f-name').value.trim();
+  const company = document.getElementById('f-company').value.trim();
+  const wa      = document.getElementById('f-wa').value.trim();
+  const email   = document.getElementById('f-email').value.trim();
+  const state   = document.getElementById('f-state').value;
+  const trade   = document.getElementById('f-trade').value;
+
+  if (!name || !wa || !email || !state || !trade) {
+    errEl.textContent = 'Sila lengkapkan semua medan yang diperlukan.';
+    errEl.style.display = 'block';
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    errEl.textContent = 'Sila masukkan alamat emel yang sah.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Mendaftar…';
+
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/leads`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_ANON_KEY,
+        'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({
+        name, company_name: company,
+        phone_wa: wa, email,
+        state, trade_type: trade,
+        plan: 'starter',
+        source: 'landing_page',
+        created_at: new Date().toISOString()
+      })
+    });
+
+    if (res.ok || res.status === 201) {
+      document.getElementById('signup-form').style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    } else {
+      const body = await res.json().catch(() => ({}));
+      if (body.code === '23505') {
+        errEl.textContent = 'Emel atau WhatsApp ini sudah didaftarkan. Cuba log masuk.';
+      } else {
+        errEl.textContent = 'Ralat berlaku. Sila cuba sebentar lagi atau WhatsApp kami terus.';
+      }
+      errEl.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Daftar percuma — mula sekarang →';
+    }
+  } catch {
+    errEl.textContent = 'Tiada sambungan internet. Sila semak sambungan anda dan cuba lagi.';
+    errEl.style.display = 'block';
+    btn.disabled = false;
+    btn.textContent = 'Daftar percuma — mula sekarang →';
+  }
+}
+
+/* ── FAQ toggle ── */
+function toggleFaq(el) {
+  const item = el.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+/* ── Scroll reveal ── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
